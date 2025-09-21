@@ -106,6 +106,55 @@ class DashboardApp(tk.Tk):
 		self.content_frame.grid_rowconfigure(0, weight=1)
 		self.content_frame.grid_columnconfigure(0, weight=1)
 
+
+		# --- Tabla principal (Treeview) con scrolls ---
+		style = ttk.Style()
+		style.theme_use("clam")
+		style.configure("Treeview",
+				background="#23272e",
+				foreground="#fff",
+				fieldbackground="#23272e",
+				rowheight=26,
+				font=("Helvetica", 10))
+		style.configure("Treeview.Heading",
+				background="#393e46",
+				foreground="#00adb5",
+				font=("Helvetica", 10, "bold"))
+
+		self.tree = ttk.Treeview(self.table_frame, columns=(), show="headings", selectmode="browse")
+		self.tree.grid(row=0, column=0, sticky="nsew")
+
+		self.v_scroll = ttk.Scrollbar(self.table_frame, orient="vertical", command=self.tree.yview)
+		self.v_scroll.grid(row=0, column=1, sticky="ns")
+		self.h_scroll = ttk.Scrollbar(self.table_frame, orient="horizontal", command=self.tree.xview)
+		self.h_scroll.grid(row=1, column=0, sticky="ew")
+		self.tree.configure(yscrollcommand=self.v_scroll.set, xscrollcommand=self.h_scroll.set)
+
+		# Inicializar tabla y etiqueta según módulo seleccionado
+		self.update_table_columns(self.selected_menu.get())
+		self.update_search_label()
+
+		def update_table_columns(self, module):
+			columns = self.module_columns.get(module, [])
+			self.tree.config(columns=columns)
+			for col in self.tree["columns"]:
+				self.tree.heading(col, text=col)
+				self.tree.column(col, width=120, anchor="center")
+			# Limpiar filas
+			for row in self.tree.get_children():
+				self.tree.delete(row)
+
+		def update_search_label(self):
+			self.search_label.config(text=f"Buscar en {self.selected_menu.get()}")
+
+		def on_submenu_click(self, menu, action):
+			# Actualizar tabla y etiqueta al cambiar de módulo
+			self.selected_menu.set(menu)
+			self.update_table_columns(menu)
+			self.update_search_label()
+			# Aquí se puede conectar la lógica de cada acción CRUD
+			print(f"{action} en {menu}")
+
 if __name__ == "__main__":
 	app = DashboardApp()
 	app.mainloop()
