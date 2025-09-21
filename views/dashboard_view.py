@@ -2,6 +2,64 @@ import tkinter as tk
 from tkinter import ttk
 
 class DashboardApp(tk.Tk):
+	def load_table_data(self, module):
+		# Limpiar filas actuales
+		for row in self.tree.get_children():
+			self.tree.delete(row)
+		# Obtener datos según el módulo (ejemplo: se debe conectar con los controladores reales)
+		data = []
+		if module == "Clientes":
+			try:
+				from controllers.clientes_controller import obtener_clientes
+				data = obtener_clientes()
+			except Exception:
+				data = []
+		elif module == "Facturas":
+			try:
+				from controllers.facturas_controller import obtener_facturas
+				data = obtener_facturas()
+			except Exception:
+				data = []
+		elif module == "Materiales":
+			try:
+				from controllers.materiales_controller import obtener_materiales
+				data = obtener_materiales()
+			except Exception:
+				data = []
+		elif module == "Presupuestos":
+			try:
+				from controllers.presupuestos_controller import obtener_presupuestos
+				data = obtener_presupuestos()
+			except Exception:
+				data = []
+		elif module == "Usuarios":
+			try:
+				from controllers.usuarios_controller import obtener_usuarios
+				data = obtener_usuarios()
+			except Exception:
+				data = []
+		elif module == "Proveedores":
+			try:
+				from controllers.proveedores_controller import obtener_proveedores
+				data = obtener_proveedores()
+			except Exception:
+				data = []
+		elif module == "Productos":
+			try:
+				from controllers.productos_controller import obtener_productos
+				data = obtener_productos()
+			except Exception:
+				data = []
+		# Para módulos sin datos, dejar vacío
+		# Insertar datos en la tabla
+		for item in data:
+			if isinstance(item, dict):
+				values = [item.get(col, "") for col in self.module_columns.get(module, [])]
+			else:
+				values = list(item)
+			self.tree.insert("", "end", values=values)
+		# Actualizar resumen
+		self.update_summary_label(module)
 	def __init__(self):
 		super().__init__()
 		self.title("Dashboard - Gestión de Aberturas")
@@ -178,9 +236,7 @@ class DashboardApp(tk.Tk):
 			for col in self.tree["columns"]:
 				self.tree.heading(col, text=col)
 				self.tree.column(col, width=120, anchor="center")
-			# Limpiar filas
-			for row in self.tree.get_children():
-				self.tree.delete(row)
+			self.load_table_data(module)
 
 		def update_search_label(self):
 			self.search_label.config(text=f"Buscar en {self.selected_menu.get()}")
