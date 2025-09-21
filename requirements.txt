@@ -1,0 +1,5 @@
+# requirements.txt para Sistema de Gestión de Aberturas
+
+tkinter
+reportlab
+openpyxl

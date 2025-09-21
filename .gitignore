@@ -1,0 +1,9 @@
+# Bytecode, entorno y archivos temporales
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db-journal
+.session.json
+.env
+.DS_Store
