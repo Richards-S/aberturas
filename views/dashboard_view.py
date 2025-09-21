@@ -32,6 +32,29 @@ class DashboardApp(tk.Tk):
 		self.content_frame.grid_rowconfigure(0, weight=1)
 		self.content_frame.grid_columnconfigure(0, weight=1)
 
+		# --- Barra superior con etiqueta de búsqueda ---
+		self.topbar_frame = tk.Frame(self.content_frame, bg="#23272e")
+		self.topbar_frame.grid(row=0, column=0, sticky="ew", padx=12, pady=(12, 6))
+		self.topbar_frame.grid_columnconfigure(1, weight=1)
+
+		self.search_label = tk.Label(
+			self.topbar_frame,
+			text=f"Buscar en {self.selected_menu.get()}",
+			font=("Helvetica", 13, "bold"),
+			bg="#23272e",
+			fg="#00adb5"
+		)
+		self.search_label.grid(row=0, column=0, sticky="w")
+
+		# Placeholder para barra de búsqueda (Entry) si se requiere en el futuro
+		# self.search_entry = tk.Entry(self.topbar_frame, width=30)
+		# self.search_entry.grid(row=0, column=1, sticky="w", padx=(16,0))
+
+		# --- Área para la tabla dinámica (se agregará en el siguiente paso) ---
+		self.table_frame = tk.Frame(self.content_frame, bg="#23272e")
+		self.table_frame.grid(row=1, column=0, sticky="nsew", padx=12, pady=(0, 12))
+		self.table_frame.grid_rowconfigure(0, weight=1)
+		self.table_frame.grid_columnconfigure(0, weight=1)
 		# --- Menú lateral izquierdo con submenús ---
 		self.menu_items = [
 			("Clientes",    ["Crear", "Buscar", "Listar", "Actualizar", "Eliminar"]),
