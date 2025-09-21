@@ -55,6 +55,44 @@ class DashboardApp(tk.Tk):
 		self.table_frame.grid(row=1, column=0, sticky="nsew", padx=12, pady=(0, 12))
 		self.table_frame.grid_rowconfigure(0, weight=1)
 		self.table_frame.grid_columnconfigure(0, weight=1)
+
+		# --- Área inferior para acciones y resumen ---
+		self.action_frame = tk.Frame(self.content_frame, bg="#23272e")
+		self.action_frame.grid(row=2, column=0, sticky="ew", padx=12, pady=(0, 12))
+		self.action_frame.grid_columnconfigure(0, weight=1)
+
+		# Botones CRUD dinámicos
+		self.crud_buttons = []
+		self.update_action_buttons(self.selected_menu.get())
+
+		# Etiqueta de resumen
+		self.summary_label = tk.Label(self.action_frame, text="", font=("Helvetica", 10, "italic"), bg="#23272e", fg="#aaa")
+		self.summary_label.grid(row=0, column=1, sticky="e", padx=(8,0))
+
+	def update_action_buttons(self, module):
+		# Eliminar botones anteriores
+		for btn in self.crud_buttons:
+			btn.destroy()
+		self.crud_buttons.clear()
+		# Determinar acciones según el módulo
+		actions = []
+		for m, acts in self.menu_items:
+			if m == module:
+				actions = acts
+				break
+		# Crear botones
+		for idx, action in enumerate(actions):
+			btn = tk.Button(self.action_frame, text=action, font=("Helvetica", 10, "bold"), bg="#00adb5", fg="#fff", relief="flat", padx=12, pady=4,
+							command=lambda a=action, m=module: self.on_submenu_click(m, a))
+			btn.grid(row=0, column=idx, padx=(0, 6), sticky="w")
+			self.crud_buttons.append(btn)
+		# Actualizar resumen
+		self.update_summary_label(module)
+
+	def update_summary_label(self, module):
+		# Placeholder: mostrar cantidad de filas (se puede mejorar con datos reales)
+		count = len(self.tree.get_children())
+		self.summary_label.config(text=f"{count} registros en {module}")
 		# --- Menú lateral izquierdo con submenús ---
 		self.menu_items = [
 			("Clientes",    ["Crear", "Buscar", "Listar", "Actualizar", "Eliminar"]),
@@ -148,10 +186,11 @@ class DashboardApp(tk.Tk):
 			self.search_label.config(text=f"Buscar en {self.selected_menu.get()}")
 
 		def on_submenu_click(self, menu, action):
-			# Actualizar tabla y etiqueta al cambiar de módulo
+			# Actualizar tabla, etiqueta y botones al cambiar de módulo
 			self.selected_menu.set(menu)
 			self.update_table_columns(menu)
 			self.update_search_label()
+			self.update_action_buttons(menu)
 			# Aquí se puede conectar la lógica de cada acción CRUD
 			print(f"{action} en {menu}")
 
