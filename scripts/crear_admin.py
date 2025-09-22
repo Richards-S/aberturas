@@ -5,7 +5,7 @@ def crear_usuario_admin():
     db = 'proyecto_aberturas.db'
     conn = sqlite3.connect(db)
     email = 'admin@admin.com'
-    password = ''
+    password = 'admin123'
     salt = os.urandom(8).hex()
     password_hash = hashlib.sha256((password + salt).encode()).hexdigest()
     now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')

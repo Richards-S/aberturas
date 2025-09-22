@@ -13,6 +13,8 @@ class LoginView(tk.Frame):
 		self.master = master
 		self.on_login_success = on_login_success
 		self.build_ui()
+		self.cargar_sesion() 
+
 
 	def build_ui(self):
 		# Tema oscuro y elegante
