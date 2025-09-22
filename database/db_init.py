@@ -121,6 +121,15 @@ def crear_tablas():
 			FOREIGN KEY (UsuarioID) REFERENCES Usuarios(UsuarioID)
 		);
 		''')
+		conn.execute('''
+		CREATE TABLE IF NOT EXISTS Auditoria (
+		AuditoriaID INTEGER PRIMARY KEY AUTOINCREMENT, 
+		UsuarioID INTEGER, 
+		Accion TEXT,  
+		Descripcion TEXT, 
+		FechaHora TEXT)
+		''')
+
 	conn.close()
 	print("Tablas creadas correctamente.")
 
