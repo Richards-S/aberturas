@@ -1,19 +1,23 @@
 from database.db_connection import get_connection
 from models.facturas import Factura
 
+
 class FacturaDAO:
     def insertar(self, factura: Factura):
         conn = get_connection()
         cursor = conn.cursor()
-        cursor.execute("""
+        cursor.execute(
+            """
             INSERT INTO Facturas (VentaID, EstadoPago, MontoTotal, FechaEmision)
             VALUES (?, ?, ?, ?)
-        """, (
-            factura.VentaID,
-            factura.EstadoPago,
-            factura.MontoTotal,
-            factura.FechaEmision
-        ))
+        """,
+            (
+                factura.VentaID,
+                factura.EstadoPago,
+                factura.MontoTotal,
+                factura.FechaEmision,
+            ),
+        )
         conn.commit()
         conn.close()
 
@@ -43,17 +47,19 @@ class FacturaDAO:
     def actualizar(self, factura: Factura):
         conn = get_connection()
         cursor = conn.cursor()
-        cursor.execute("""
+        cursor.execute(
+            """
             UPDATE Facturas
             SET VentaID = ?, EstadoPago = ?, MontoTotal = ?, FechaEmision = ?
             WHERE FacturaID = ?
-        """, (
-            factura.VentaID,
-            factura.EstadoPago,
-            factura.MontoTotal,
-            factura.FechaEmision,
-            factura.FacturaID
-        ))
+        """,
+            (
+                factura.VentaID,
+                factura.EstadoPago,
+                factura.MontoTotal,
+                factura.FechaEmision,
+                factura.FacturaID,
+            ),
+        )
         conn.commit()
         conn.close()
-

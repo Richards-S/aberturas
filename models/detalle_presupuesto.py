@@ -1,5 +1,14 @@
 class DetallePresupuesto:
-    def __init__(self, DetalleID, PresupuestoID, TipoItem, ItemID, Cantidad, PrecioUnitario, Subtotal):
+    def __init__(
+        self,
+        DetalleID,
+        PresupuestoID,
+        TipoItem,
+        ItemID,
+        Cantidad,
+        PrecioUnitario,
+        Subtotal,
+    ):
         self.DetalleID = DetalleID
         self.PresupuestoID = PresupuestoID
         self.TipoItem = TipoItem
@@ -7,5 +16,3 @@ class DetallePresupuesto:
         self.Cantidad = Cantidad
         self.PrecioUnitario = PrecioUnitario
         self.Subtotal = Subtotal
-
-

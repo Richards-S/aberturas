@@ -5,5 +5,3 @@ class Presupuesto:
         self.Estado = Estado
         self.TotalEstimado = TotalEstimado
         self.FechaCreacion = FechaCreacion
-
-

@@ -5,4 +5,3 @@ class Auditoria:
         self.Accion = Accion
         self.Descripcion = Descripcion
         self.FechaHora = FechaHora
-

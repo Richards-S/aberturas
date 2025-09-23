@@ -1,11 +1,13 @@
 # Script para inicializar todas las tablas de la base de datos
 import sqlite3
 
+
 def crear_tablas():
-	conn = sqlite3.connect('proyecto_aberturas.db')
-	with conn:
-		# Tabla Usuarios
-		conn.execute('''
+    conn = sqlite3.connect("proyecto_aberturas.db")
+    with conn:
+        # Tabla Usuarios
+        conn.execute(
+            """
 		CREATE TABLE IF NOT EXISTS Usuarios (
 			UsuarioID INTEGER PRIMARY KEY AUTOINCREMENT,
 			Nombre TEXT NOT NULL,
@@ -21,9 +23,11 @@ def crear_tablas():
 			IntentosFallidos INTEGER DEFAULT 0,
 			BloqueadoHasta TEXT
 		);
-		''')
-		# Tabla Clientes
-		conn.execute('''
+		"""
+        )
+        # Tabla Clientes
+        conn.execute(
+            """
 		CREATE TABLE IF NOT EXISTS Clientes (
 			ClienteID INTEGER PRIMARY KEY AUTOINCREMENT,
 			Nombre TEXT NOT NULL,
@@ -31,9 +35,11 @@ def crear_tablas():
 			Estado TEXT NOT NULL,
 			FechaAlta TEXT NOT NULL
 		);
-		''')
-		# Tabla Proveedores
-		conn.execute('''
+		"""
+        )
+        # Tabla Proveedores
+        conn.execute(
+            """
 		CREATE TABLE IF NOT EXISTS Proveedores (
 			ProveedorID INTEGER PRIMARY KEY AUTOINCREMENT,
 			Nombre TEXT NOT NULL,
@@ -41,9 +47,11 @@ def crear_tablas():
 			Email TEXT,
 			Estado TEXT NOT NULL
 		);
-		''')
-		# Tabla Materiales
-		conn.execute('''
+		"""
+        )
+        # Tabla Materiales
+        conn.execute(
+            """
 		CREATE TABLE IF NOT EXISTS Materiales (
 			MaterialID INTEGER PRIMARY KEY AUTOINCREMENT,
 			CodigoMaterial TEXT NOT NULL UNIQUE,
@@ -53,9 +61,11 @@ def crear_tablas():
 			Estado TEXT NOT NULL,
 			FOREIGN KEY (ProveedorID) REFERENCES Proveedores(ProveedorID)
 		);
-		''')
-		# Tabla ProductosTerminados
-		conn.execute('''
+		"""
+        )
+        # Tabla ProductosTerminados
+        conn.execute(
+            """
 		CREATE TABLE IF NOT EXISTS ProductosTerminados (
 			ProductoID INTEGER PRIMARY KEY AUTOINCREMENT,
 			Nombre TEXT NOT NULL,
@@ -64,9 +74,11 @@ def crear_tablas():
 			Precio REAL DEFAULT 0,
 			Estado TEXT NOT NULL
 		);
-		''')
-		# Tabla Presupuestos
-		conn.execute('''
+		"""
+        )
+        # Tabla Presupuestos
+        conn.execute(
+            """
 		CREATE TABLE IF NOT EXISTS Presupuestos (
 			PresupuestoID INTEGER PRIMARY KEY AUTOINCREMENT,
 			ClienteID INTEGER NOT NULL,
@@ -75,9 +87,11 @@ def crear_tablas():
 			FechaCreacion TEXT NOT NULL,
 			FOREIGN KEY (ClienteID) REFERENCES Clientes(ClienteID)
 		);
-		''')
-		# Tabla DetallePresupuesto
-		conn.execute('''
+		"""
+        )
+        # Tabla DetallePresupuesto
+        conn.execute(
+            """
 		CREATE TABLE IF NOT EXISTS DetallePresupuesto (
 			DetalleID INTEGER PRIMARY KEY AUTOINCREMENT,
 			PresupuestoID INTEGER NOT NULL,
@@ -88,9 +102,11 @@ def crear_tablas():
 			Subtotal REAL NOT NULL,
 			FOREIGN KEY (PresupuestoID) REFERENCES Presupuestos(PresupuestoID)
 		);
-		''')
-		# Tabla Ventas
-		conn.execute('''
+		"""
+        )
+        # Tabla Ventas
+        conn.execute(
+            """
 		CREATE TABLE IF NOT EXISTS Ventas (
 			VentaID INTEGER PRIMARY KEY AUTOINCREMENT,
 			PresupuestoID INTEGER NOT NULL,
@@ -98,9 +114,11 @@ def crear_tablas():
 			Total REAL,
 			FOREIGN KEY (PresupuestoID) REFERENCES Presupuestos(PresupuestoID)
 		);
-		''')
-		# Tabla Facturas
-		conn.execute('''
+		"""
+        )
+        # Tabla Facturas
+        conn.execute(
+            """
 		CREATE TABLE IF NOT EXISTS Facturas (
 			FacturaID INTEGER PRIMARY KEY AUTOINCREMENT,
 			VentaID INTEGER NOT NULL,
@@ -109,9 +127,11 @@ def crear_tablas():
 			FechaEmision TEXT NOT NULL,
 			FOREIGN KEY (VentaID) REFERENCES Ventas(VentaID)
 		);
-		''')
-		# Tabla Auditoria
-		conn.execute('''
+		"""
+        )
+        # Tabla Auditoria
+        conn.execute(
+            """
 		CREATE TABLE IF NOT EXISTS Auditoria (
 			AuditoriaID INTEGER PRIMARY KEY AUTOINCREMENT,
 			UsuarioID INTEGER,
@@ -120,19 +140,22 @@ def crear_tablas():
 			FechaHora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			FOREIGN KEY (UsuarioID) REFERENCES Usuarios(UsuarioID)
 		);
-		''')
-		conn.execute('''
+		"""
+        )
+        conn.execute(
+            """
 		CREATE TABLE IF NOT EXISTS Auditoria (
 		AuditoriaID INTEGER PRIMARY KEY AUTOINCREMENT, 
 		UsuarioID INTEGER, 
 		Accion TEXT,  
 		Descripcion TEXT, 
 		FechaHora TEXT)
-		''')
+		"""
+        )
 
-	conn.close()
-	print("Tablas creadas correctamente.")
+    conn.close()
+    print("Tablas creadas correctamente.")
+
 
 if __name__ == "__main__":
-	crear_tablas()
-
+    crear_tablas()

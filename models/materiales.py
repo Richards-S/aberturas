@@ -1,5 +1,6 @@
 import re
 
+
 class Material:
 
     def __init__(self, MaterialID, CodigoMaterial, Nombre, ProveedorID, Precio, Estado):
@@ -9,4 +10,3 @@ class Material:
         self.ProveedorID = ProveedorID
         self.Precio = Precio
         self.Estado = Estado
-

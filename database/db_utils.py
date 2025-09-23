@@ -1,7 +1,8 @@
 from database.db_connection import get_connection
 
+
 def crear_tabla_detalle_presupuesto():
-    sql = '''
+    sql = """
     CREATE TABLE IF NOT EXISTS DetallePresupuesto (
         DetalleID INTEGER PRIMARY KEY AUTOINCREMENT,
         PresupuestoID INTEGER NOT NULL,
@@ -12,11 +13,12 @@ def crear_tabla_detalle_presupuesto():
         Subtotal REAL NOT NULL,
         FOREIGN KEY (PresupuestoID) REFERENCES Presupuestos(PresupuestoID)
     );
-    '''
+    """
     conn = get_connection()
     with conn:
         conn.execute(sql)
     conn.close()
+
 
 if __name__ == "__main__":
     crear_tabla_detalle_presupuesto()

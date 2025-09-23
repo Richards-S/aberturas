@@ -4,5 +4,3 @@ class Venta:
         self.PresupuestoID = PresupuestoID
         self.Fecha = Fecha
         self.Total = Total
-
-

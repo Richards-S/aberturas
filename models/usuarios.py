@@ -1,7 +1,20 @@
-
 class Usuario:
-    def __init__(self, UsuarioID, Nombre, Apellido, Email, Telefono, Rol, Estado,
-        PasswordHash, Salt, FechaCreacion, UltimoAcceso, IntentosFallidos, BloqueadoHasta):
+    def __init__(
+        self,
+        UsuarioID,
+        Nombre,
+        Apellido,
+        Email,
+        Telefono,
+        Rol,
+        Estado,
+        PasswordHash,
+        Salt,
+        FechaCreacion,
+        UltimoAcceso,
+        IntentosFallidos,
+        BloqueadoHasta,
+    ):
         self.UsuarioID = UsuarioID
         self.Nombre = Nombre
         self.Apellido = Apellido
@@ -15,4 +28,3 @@ class Usuario:
         self.UltimoAcceso = UltimoAcceso
         self.IntentosFallidos = IntentosFallidos
         self.BloqueadoHasta = BloqueadoHasta
-

@@ -5,4 +5,3 @@ class Factura:
         self.EstadoPago = EstadoPago
         self.MontoTotal = MontoTotal
         self.FechaEmision = FechaEmision
-

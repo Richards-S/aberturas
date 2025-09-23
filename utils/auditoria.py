@@ -1,8 +1,10 @@
 """
 Modelo y utilidades para auditoría de acciones de usuario.
 """
+
 import datetime
 from database.db_connection import get_connection
+
 
 def registrar_evento_auditoria(usuario_id, accion, descripcion=None):
     """
@@ -14,9 +16,12 @@ def registrar_evento_auditoria(usuario_id, accion, descripcion=None):
     conn = get_connection()
     try:
         with conn:
-            conn.execute('''
+            conn.execute(
+                """
                 INSERT INTO Auditoria (UsuarioID, Accion, Descripcion, FechaHora)
                 VALUES (?, ?, ?, ?)
-            ''', (usuario_id, accion, descripcion, datetime.datetime.now()))
+            """,
+                (usuario_id, accion, descripcion, datetime.datetime.now()),
+            )
     finally:
         conn.close()

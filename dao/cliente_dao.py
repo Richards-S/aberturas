@@ -1,14 +1,18 @@
 from database.db_connection import get_connection
 from models.clientes import Cliente
 
+
 class ClienteDAO:
     def insertar(self, cliente: Cliente):
         conn = get_connection()
         cursor = conn.cursor()
-        cursor.execute("""
+        cursor.execute(
+            """
             INSERT INTO Clientes (Nombre, CUIT_DNI, Estado, FechaAlta)
             VALUES (?, ?, ?, ?)
-        """, (cliente.Nombre, cliente.CUIT_DNI, cliente.Estado, cliente.FechaAlta))
+        """,
+            (cliente.Nombre, cliente.CUIT_DNI, cliente.Estado, cliente.FechaAlta),
+        )
         conn.commit()
         conn.close()
 
@@ -38,11 +42,19 @@ class ClienteDAO:
     def actualizar(self, cliente: Cliente):
         conn = get_connection()
         cursor = conn.cursor()
-        cursor.execute("""
+        cursor.execute(
+            """
             UPDATE Clientes
             SET Nombre = ?, CUIT_DNI = ?, Estado = ?, FechaAlta = ?
             WHERE ClienteID = ?
-        """, (cliente.Nombre, cliente.CUIT_DNI, cliente.Estado, cliente.FechaAlta, cliente.ClienteID))
+        """,
+            (
+                cliente.Nombre,
+                cliente.CUIT_DNI,
+                cliente.Estado,
+                cliente.FechaAlta,
+                cliente.ClienteID,
+            ),
+        )
         conn.commit()
         conn.close()
-
