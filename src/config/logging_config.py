@@ -1,0 +1,9 @@
+# config/logging_config.py
+import logging
+
+def configurar_logging():
+    logging.basicConfig(
+        filename="logs/app.log",
+        level=logging.INFO,
+        format="%(asctime)s - %(levelname)s - %(message)s",
+    )

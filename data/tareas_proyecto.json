@@ -1,0 +1,12 @@
+[
+  {"Modulo": "Base de datos", "Descripcion": "Crear script crear_tablas()", "Estado": "✅"},
+  {"Modulo": "DAO", "Descripcion": "Crear DAO para Facturas", "Estado": "🔧"},
+  {"Modulo": "DAO", "Descripcion": "Crear DAO para ConfiguracionSistema", "Estado": "🔧"},
+  {"Modulo": "UI", "Descripcion": "Crear formulario para Ventas", "Estado": "🔧"},
+  {"Modulo": "UI", "Descripcion": "Crear formulario para Facturas", "Estado": "🔧"},
+  {"Modulo": "UI", "Descripcion": "Crear vista para editar ConfiguracionSistema", "Estado": "🔧"},
+  {"Modulo": "Validaciones", "Descripcion": "Evitar ventas duplicadas", "Estado": "✅"},
+  {"Modulo": "Validaciones", "Descripcion": "Evitar facturas sin venta asociada", "Estado": "🔧"},
+  {"Modulo": "Extras", "Descripcion": "Exportar facturas a CSV", "Estado": "🔧"},
+  {"Modulo": "Extras", "Descripcion": "Registrar auditoría al modificar ConfiguracionSistema", "Estado": "🔧"}
+]

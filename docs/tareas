@@ -1,0 +1,211 @@
+# ✅ Tareas del Proyecto: Dashboard Modular con DAO y UI Dinámica
+
+---
+
+## 🧩 DAO
+
+- [x] Crear `BaseDAO` con `listar_todos()` que devuelve lista de diccionarios
+- [x] Implementar `actualizar()` en `ClienteDAO`
+- [x] Agregar métodos `crear()`, `eliminar()`, `obtener_por_id()` en `BaseDAO`
+- [x] Estandarizar `.to_dict()` en modelos si se usan clases entidad
+
+---
+
+## 🗂 DAO Map & Consultas
+
+- [x] Crear `dao_map.py` y registrar `ClienteDAO`, `FacturaDAO`, `ProveedorDAO`
+- [x] Implementar `consultar_base(entidad)` que usa `DAO_MAP`
+- [x] Validar existencia de método `listar_todos()` antes de llamar
+- [x] Extender `DAO_MAP` con más entidades (Materiales, Ventas, Auditoría, etc.)
+
+---
+
+## 🎨 UI Componentes
+
+- [x] Crear `tabla_con_scroll.py` con `Treeview` y scroll vertical/horizontal
+- [x] Crear `botones.py` con botones dinámicos por entidad
+- [ ] Agregar doble clic para abrir detalles de fila
+- [ ] Agregar búsqueda o filtros por campo
+
+---
+
+## 🖥 Dashboard
+
+- [x] Crear `dashboard.py` con integración de botones + tabla
+- [x] Destruir tabla anterior antes de crear nueva
+- [ ] Extraer columnas dinámicamente desde los datos
+- [ ] Agregar barra superior, menú lateral, y barra inferior (layout completo)
+- [ ] Integrar eventos como selección de fila o edición
+
+---
+
+## 🚀 Main App
+
+- [x] Crear `main.py` que inicializa ventana principal y carga `Dashboard`
+- [ ] Configurar tamaño, título, íconos, estilo visual
+- [ ] Agregar control de navegación si hay múltiples vistas
+
+---
+
+## 🧠 Extras y Mejora Continua
+
+- [x] Agregar validaciones en DAOs (evitar SQL injection, campos vacíos)
+- [ ] Implementar paginación si hay muchos registros
+- [ ] Automatizar pruebas de DAO y UI
+- [x] Documentar estructura del proyecto (`README.md`)
+
+# ✅ Validaciones y Alertas del Sistema
+
+## 🧩 Validaciones de campos
+
+- [x] Validar campos obligatorios (no permitir campos vacíos)
+- [x] Validar que campos numéricos no acepten letras (ej. DNI, precios, stock)
+- [x] Validar que campos alfabéticos no acepten números (ej. nombre, categoría)
+- [ ] Condicionar caracteres permitidos (ej. solo dígitos, solo letras, sin símbolos)
+- [ ] Validar formato de email (ej. contiene @ y dominio válido)
+- [ ] Validar longitud mínima/máxima en campos (ej. CUIT, teléfono)
+- [ ] Diferenciar mayúsculas y minúsculas si aplica (ej. claves, códigos únicos)
+- [ ] Validar fechas válidas (no permitir fechas futuras si no corresponde)
+- [ ] Validar duplicados antes de insertar (ej. mismo CUIT o nombre ya existe)
+
+---
+
+## ⚠️ Mensajes y alertas
+
+- [ ] Mostrar alerta si se intenta guardar sin completar campos requeridos
+- [ ] Mostrar mensaje si se ingresan caracteres inválidos en un campo
+- [ ] Mostrar advertencia si el dato ingresado ya existe en la base
+- [ ] Mostrar confirmación al guardar correctamente
+- [ ] Mostrar error si falla la conexión o la consulta SQL
+
+---
+
+## 🧠 Control de cambios y edición
+
+- [ ] Detectar si hay contenido no guardado antes de cerrar o cambiar de vista
+- [ ] Mostrar advertencia: “Hay cambios sin guardar. ¿Deseás continuar?”
+- [ ] Mostrar alertas visuales (ej. cambiar color de label o borde) si un campo fue modificado
+- [ ] Mostrar alerta si se modificó el precio de un producto
+- [ ] Listar tablas afectadas por el cambio de precio (consulta SQL con JOIN o WHERE)
+- [ ] Mostrar resumen de cambios antes de aplicar
+
+---
+
+## 🧪 Botones de acción
+
+- [ ] Botón “Aplicar cambios” que guarda y actualiza la base
+- [ ] Botón “Descartar cambios” que revierte los valores modificados
+- [ ] Deshabilitar botón “Aplicar” si no hay cambios detectados
+- [ ] Confirmar con el usuario antes de descartar cambios
+
+---
+
+## 🧠 Bonus: validaciones en tiempo real
+
+- [ ] Validar mientras se escribe (usando `validate="key"` en `Entry`)
+- [ ] Mostrar tooltip o ayuda contextual al pasar el mouse por cada campo
+- [ ] Mostrar íconos o colores según el estado del campo (válido, inválido, modificado
+
+# ✅ Tareas: Configuración del sistema y negocio
+
+## 🧩 BaseDAO
+
+- [x] Crear `BaseDAO` con métodos: listar_todos, obtener_por_id, crear, actualizar, eliminar
+
+## 🗂 DAOs específicos
+
+- [x] Crear `ConfiguracionNegocioDAO`
+- [x] Crear `ConfiguracionSistemaDAO`
+- [ ] Agregar validaciones en métodos DAO (campos vacíos, tipos, duplicados)
+
+## 🧠 Tablas SQL
+
+- [x] Crear tabla `configuracion_negocio`
+- [x] Crear tabla `configuracion_sistema`
+- [ ] Agregar índices y restricciones si aplica
+
+## 🎨 UI
+
+- [ ] Crear `configuracion_negocio_ui.py` con formulario editable
+- [ ] Crear `configuracion_sistema_ui.py` con tabla de parámetros
+- [ ] Mostrar alertas visuales si hay cambios sin guardar
+- [ ] Botón “Aplicar cambios” y “Descartar cambios”
+
+## 🧪 Extras
+
+- [ ] Mostrar nombre del negocio en barra superior
+- [ ] Mostrar logo si existe ruta válida
+- [ ] Activar alertas por vencimiento según configuración
+
+## 📆 Gestión de Fechas
+
+- [ ] Mostrar la fecha actual en un `Label` (no editable)
+- [ ] Detectar automáticamente la fecha del sistema (`datetime.today()`)
+- [ ] Crear campo editable para “Fecha anterior” (`Entry` o `DateEntry`)
+- [ ] Crear campo editable para “Fecha próxima” (`Entry` o `DateEntry`)
+- [ ] Validar que “Fecha anterior” < “Fecha actual” < “Fecha próxima”
+- [ ] Mostrar alerta si las fechas están mal ordenadas
+- [ ] Mostrar advertencia visual si se modifica la fecha próxima (ej. cambio de color en el `Label`)
+- [ ] Registrar fecha de última modificación en la base de datos
+- [ ] Agregar botón “Aplicar cambios” que guarda las fechas modificables
+- [ ] Agregar botón “Descartar cambios” que revierte los valores
+- [ ] Deshabilitar botón “Aplicar” si no hay cambios detectados
+- [ ] Mostrar tooltip o ayuda contextual al pasar el mouse por cada campo
+
+# ✅ Tareas completadas
+
+## 🧩 Base de datos
+
+- [x] Crear script `crear_tablas()` en `init_db.py` con todas las entidades relacionadas
+- [x] Definir relaciones entre Clientes, Presupuestos, Pedidos, Ventas y Facturas
+- [x] Agregar tabla `Auditoria` con referencia a `UsuarioID`
+- [x] Agregar tabla `ConfiguracionNegocio` con parámetros comerciales
+- [x] Agregar tabla `ConfiguracionSistema` con parámetros técnicos
+- [x] Usar FOREIGN KEY, CHECK, UNIQUE y DEFAULT en campos críticos
+
+## 🧠 Organización del proyecto
+
+- [x] Centralizar inicialización en `init_db.py`
+- [x] Eliminar creación de tabla duplicada en `util_db.py`
+- [x] Crear `util_db.py` con funciones auxiliares: conexión, backup, exportación, restauración
+- [x] Establecer `get_connection()` como acceso único a la base
+
+## 🗂 DAO y estructura modular
+
+- [x] Crear `BaseDAO` con métodos: listar_todos, obtener_por_id, crear, actualizar, eliminar
+- [x] Crear DAOs específicos para `ConfiguracionNegocio` y `ConfiguracionSistema`
+
+## 📁 Carpeta UI
+
+- [x] Organizar carpeta `/ui/` con submódulos: `dashboard.py`, `componentes/`, `configuracion_negocio_ui.py`
+
+## 🧪 Validaciones y alertas
+
+- [x] Detectar fecha actual como campo no editable
+- [x] Preparar campos modificables para fecha anterior y próxima
+
+# 🔧 Tareas pendientes
+
+## 🧠 Validaciones y control de cambios
+
+- [ ] Validar campos obligatorios, tipos, longitud y formato
+- [ ] Mostrar alertas visuales en labels si se modifican precios
+- [ ] Listar tablas afectadas por cambios de precios (consulta JOIN)
+- [ ] Implementar advertencia de contenido no guardado
+- [ ] Agregar botón “Aplicar cambios” y “Descartar cambios” con lógica de detección
+
+## 🖥 UI y formularios
+
+- [x] Crear formulario visual para editar `ConfiguracionNegocio`
+- [x] Crear formulario visual para editar `ConfiguracionSistema`
+- [ ] Mostrar nombre del negocio y logo en el dashboard
+- [ ] Integrar alertas por vencimiento en `Label` dinámico
+- [ ] Agregar filtros y búsqueda en tablas dinámicas
+
+## 🧪 Extras y trazabilidad
+
+- [ ] Registrar auditoría al modificar configuración o exportar datos
+- [ ] Agregar exportación de reportes de ventas a CSV desde la UI
+- [ ] Implementar restauración desde backup con confirmación visual
+- [ ] Validar que las fechas estén en orden lógico (anterior < actual < próxima)
+- [ ] Deshabilitar botón “Aplicar” si no hay cambios detectados
