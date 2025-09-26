@@ -8,5 +8,12 @@
   "editor.codeActionsOnSave": {
     "source.organizeImports": "explicit"
   },
-  "python-envs.pythonProjects": []
+  "python-envs.pythonProjects": [],
+  "python.pythonPath": "C:\\Users\\Richards\\proyecto\\venv\\Scripts\\python.exe",
+  "python.languageServer": "Pylance",
+  "python.analysis.typeCheckingMode": "basic",
+  "editor.semanticHighlighting.enabled": true,
+  "editor.codeLens": true,
+  "editor.errorSquiggles": "enabled"
 }
+

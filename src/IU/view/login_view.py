@@ -9,91 +9,47 @@ from controllers.usuarios_controller import obtener_usuario_por_email
 
 
 class LoginView(tk.Frame):
-    def __init__(self, master=None, layout="grid", on_success=None):
-        super().__init__(master)
-        self.layout = layout
-        self.on_success = on_success
-        self.master = master  # ✅ Definido antes de usarlo
 
-        # Configurar el Frame para que se expanda dentro del master
-        self.grid(row=0, column=0, sticky="nsew")
-        self.master.grid_rowconfigure(0, weight=1)
-        self.master.grid_columnconfigure(0, weight=1)
-
-        # Configurar columnas internas del LoginView
-        self.columnconfigure(0, weight=1)
-        self.columnconfigure(1, weight=1)
-
-        self.on_login_success = on_success
-        self.layout = layout
+    def __init__(self, master, on_login_success, **kwargs):
+        super().__init__(master, bg="#181c24", **kwargs)
+        self.on_login_success = on_login_success
         self.build_ui()
-        self.cargar_sesion()
 
+    # Construcción de la UI
     def build_ui(self):
-        # 🎨 Estilos
-        bg = "#181c24"
-        fg = "#f5f6fa"
-        accent = "#00b894"
+        container = tk.Frame(self, bg="#181c24")
+        container.grid(row=0, column=0, sticky="nsew")
+        self.rowconfigure(0, weight=1)
+        self.columnconfigure(0, weight=1)
+        container.rowconfigure(0, weight=1)
+        container.columnconfigure(0, weight=1)
+
+        form_frame = tk.Frame(container, bg="#181c24")
+        form_frame.grid(row=0, column=0, sticky="nsew", padx=100, pady=100)
+
         font_title = ("Segoe UI", 28, "bold")
         font_label = ("Segoe UI", 16)
         font_entry = ("Segoe UI", 16)
         font_btn = ("Segoe UI", 16, "bold")
-        self.configure(bg=bg)
+        fg = "#f5f6fa"
+        accent = "#00b894"
 
-        # 🧱 Frame interno centrado
-        form_frame = tk.Frame(self, bg=bg)
-        form_frame.grid(row=0, column=0, sticky="nsew")
-        self.rowconfigure(0, weight=1)
-        
-        form_frame.columnconfigure(0, weight=1)
-        form_frame = tk.Frame(self, bg=bg)
-        form_frame.grid(row=0, column=1, sticky="n", pady=80)
+        tk.Label(form_frame, text="Iniciar Sesión", font=font_title, bg="#181c24", fg=accent).grid(row=0, column=0, pady=(20, 20))
 
-
-
-        # 🧩 Título
-        self.label_title = tk.Label(form_frame, text="Iniciar Sesión", font=font_title, bg=bg, fg=accent)
-        self.label_title.grid(row=0, column=0, pady=(40, 20), sticky="n")
-
-        # 📧 Email
-        self.label_email = tk.Label(form_frame, text="Email:", font=font_label, bg=bg, fg=fg)
-        self.label_email.grid(row=1, column=0, sticky="ew", padx=40)
-
-        self.entry_email = tk.Entry(form_frame, font=font_entry, bg="#232946", fg=fg,
-                                    insertbackground=fg, relief="flat")
+        tk.Label(form_frame, text="Email:", font=font_label, bg="#181c24", fg=fg).grid(row=1, column=0, sticky="ew", padx=40)
+        self.entry_email = tk.Entry(form_frame, font=font_entry, bg="#232946", fg=fg, insertbackground=fg, relief="flat")
         self.entry_email.grid(row=2, column=0, pady=8, padx=40, sticky="ew")
 
-        # 🔒 Contraseña
-        self.label_password = tk.Label(form_frame, text="Contraseña:", font=font_label, bg=bg, fg=fg)
-        self.label_password.grid(row=3, column=0, sticky="ew", padx=40)
-
-        self.entry_password = tk.Entry(form_frame, show="*", font=font_entry, bg="#232946", fg=fg,
-                                    insertbackground=fg, relief="flat")
+        tk.Label(form_frame, text="Contraseña:", font=font_label, bg="#181c24", fg=fg).grid(row=3, column=0, sticky="ew", padx=40)
+        self.entry_password = tk.Entry(form_frame, show="*", font=font_entry, bg="#232946", fg=fg, insertbackground=fg, relief="flat")
         self.entry_password.grid(row=4, column=0, pady=8, padx=40, sticky="ew")
 
-        # ✅ Recordarme
-        self.var_recordarme = tk.BooleanVar()
-        self.chk_recordarme = tk.Checkbutton(form_frame, text="Recordarme", variable=self.var_recordarme,
-                                            bg=bg, fg=accent, font=font_label, selectcolor=bg,
-                                            activebackground=bg, activeforeground=accent)
-        self.chk_recordarme.grid(row=5, column=0, pady=4, padx=40, sticky="ew")
+        self.btn_login = tk.Button(form_frame, text="Ingresar", command=self.validar_credenciales, font=font_btn,
+                                   bg=accent, fg="#181c24", activebackground="#00cec9", activeforeground="#181c24",
+                                   relief="flat", height=2, cursor="hand2")
+        self.btn_login.grid(row=5, column=0, pady=16, padx=40, sticky="ew")
 
-        # 🔘 Botones
-        self.btn_login = tk.Button(form_frame, text="Ingresar", command=self.login, font=font_btn,
-                                bg=accent, fg=bg, activebackground="#00cec9", activeforeground=bg,
-                                relief="flat", height=2, cursor="hand2")
-        self.btn_login.grid(row=6, column=0, pady=16, padx=40, sticky="ew")
-
-        self.btn_registro = tk.Button(form_frame, text="Registrarse", command=self.abrir_registro,
-                                    font=font_btn, bg="#232946", fg=accent, activebackground=accent,
-                                    activeforeground=bg, relief="flat", height=2, cursor="hand2")
-        self.btn_registro.grid(row=7, column=0, pady=6, padx=40, sticky="ew")
-
-        self.btn_reset = tk.Button(form_frame, text="¿Olvidó su contraseña?", command=self.abrir_reset_password,
-                                font=font_label, bg=bg, fg="#636e72", activebackground=bg,
-                                activeforeground=accent, relief="flat", cursor="hand2")
-        self.btn_reset.grid(row=8, column=0, pady=6, padx=40, sticky="ew")
-
+    # 🔐 Ventana de restablecimiento de contraseña
     def abrir_reset_password(self):
         win = tk.Toplevel(self)
         win.title("Recuperar Contraseña")
@@ -134,6 +90,7 @@ class LoginView(tk.Frame):
 
         tk.Button(win, text="Restablecer", command=resetear).grid(pady=15)
 
+    # 📝 Ventana de registro de nuevo usuario
     def abrir_registro(self):
         win = tk.Toplevel(self)
         win.title("Registro de Usuario")
@@ -197,6 +154,7 @@ class LoginView(tk.Frame):
 
         tk.Button(win, text="Registrar", command=registrar).grid(pady=15)
 
+    # 🔐 Lógica de login
     def login(self):
         
         #------------MODO SIMULADO ----------------
@@ -224,7 +182,7 @@ class LoginView(tk.Frame):
                 json.dump({"email": email, "token": usuario['PasswordHash']}, f)
         if self.on_login_success:
             self.on_login_success(usuario)
-        return
+
         # aquí termina el bloque del modo simulado
         
         
@@ -263,7 +221,10 @@ class LoginView(tk.Frame):
             registrar_evento_auditoria(usuario['UsuarioID'], "login", f"Login normal para {email}")
         messagebox.showinfo("Bienvenido", f"Bienvenido {usuario['Nombre']} {usuario['Apellido']}" )
         if self.on_login_success:
-            self.on_login_success(usuario)
+            self.on_login_success(usuario)           
+        return
+    
+    # 💾 Cargar sesión si existe
     def cargar_sesion(self):
         import json, os
         if os.path.exists(".session.json"):
@@ -276,6 +237,7 @@ class LoginView(tk.Frame):
             except Exception:
                 pass
 
+    # 🧩 Override del método grid para cargar sesión al mostrar el frame
     def grid(self, *args, **kwargs):
         self.cargar_sesion()
         super().grid(*args, **kwargs)

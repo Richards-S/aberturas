@@ -3,7 +3,7 @@ from config.logging_config import configurar_logging
 from config.settings import MODO_SIMULADO
 from scripts.inicializador import inicializar_db
 from IU.view.login_view import LoginView
-from IU.view.dashboard_view import Dashboard
+from dashboard.dashboard_manager import DashboardManager
 import logging
 
 def on_login_success(usuario): 
