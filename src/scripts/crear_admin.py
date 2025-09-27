@@ -1,7 +1,7 @@
 import sqlite3, hashlib, os
 from datetime import datetime, timedelta
 
-
+#usuario admin de prueba
 def crear_usuario_admin():
     db = "proyecto_aberturas.db"
     conn = sqlite3.connect(db)

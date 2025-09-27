@@ -68,44 +68,74 @@ import tkinter as tk
 from componentes.treeview_entidad import TreeviewEntidad
 from dao.dao_factory import get_dao
 
+
+import tkinter as tk
+from tkinter import ttk
+from dao.dao_factory import get_dao
+from generadores.generador_formularios import generar_formulario
+from gestores.gestor_factory import get_gestor
+from componentes.menu_lateral import MenuLateral
+from componentes.treeview_entidad import TreeviewEntidad
+
 class DashboardManager(tk.Frame):
+    def __init__(self, root, conexion):
+        super().__init__(root)
+        self.root = root  # Ventana principal persistente
+        self.conexion = conexion
+        self.grid(row=0, column=0, sticky="nsew")
+        self.columnconfigure(1, weight=1)
+        self.rowconfigure(0, weight=1)
+
+        self.modulo_activo = None
+        self.panel_contenido = None
+        self.panel_tablas = None
+
+        self.crear_menu_lateral()
+        self.crear_panel_contenido()
+
+    def crear_menu_lateral(self):
+        dao_acciones = get_dao("Accion", self.conexion)
+        acciones = [fila["nombre_accion"] for fila in dao_acciones.obtener_todos()]
+        self.menu_lateral = MenuLateral(self, acciones=acciones, callback_accion=self.ejecutar_accion)
+        self.menu_lateral.grid(row=0, column=0, rowspan=2, sticky="ns")
+
+        #🔄 Menú lateral dinámico desde base de datos
+        #🧩 Modularidad: cada acción se interpreta sin condicionales
+        #📊 Submenús abren formularios según propósito
+        #🧼 Flujo limpio y desacoplado
+
+    def crear_panel_contenido(self):
+        self.panel_contenido = ttk.Frame(self)
+        self.panel_contenido.grid(row=0, column=1, sticky="nsew")
+        self.panel_contenido.columnconfigure(0, weight=1)
+        self.panel_contenido.rowconfigure(0, weight=1)
+
+        #🔄 Contenedor dinámico para formularios y tablas
+        #🧩 Reemplazo sin destruir el root
+        #📊 Posibilidad de agregar métricas debajo
+        #🧼 Limpieza visual y desacoplamiento
+
+    def ejecutar_accion(self, accion):
+        tipo, modo = self.mapear_accion(accion)
+        self.modulo_activo = tipo
+        self.cargar_formulario(tipo, modo)
+        self.cargar_tablas(tipo)
+
+        #🔄 Acción ejecutada sobre módulo activo
+        #🧩 Modularidad: cada acción se interpreta por nombre
+        #📊 Formulario y tabla se sincronizan
+        #🧼 Flujo inmediato sin recarga global
+
+    def mapear_accion(self, accion):
+        partes = accion.split()
+        tipo_entidad = partes[1]
+        modo = partes[0].lower()
+        return tipo_entidad, modo
     
-    #-----Menu y accion es de botones----
-    def acciones_callback(self, modulo, accion):
-        self.limpiar_panel_contenido()
-
-        if accion in ["agregar", "editar", "eliminar", "buscar"]:
-            self.cargar_formulario(modulo, modo=accion)
-
-        elif accion == "listar":
-            self.mostrar_tabla(modulo)
-
-        elif modulo == "presupuesto" and accion == "ver detalle":
-            self.mostrar_presupuesto_detallado()
-
-        elif modulo == "presupuesto" and accion == "exportar":
-            self.dao_presupuesto.exportar_a_csv("presupuestos.csv")
-            
-    #
-    def limpiar_panel_contenido(self):
+    def cargar_formulario(self, tipo_entidad, modo="agregar"):
         for widget in self.panel_contenido.winfo_children():
             widget.destroy()
 
-    #
-    def mostrar_tabla(self, tipo_entidad):
-        dao = get_dao(tipo_entidad)
-        columnas = obtener_columnas_por_pragma(tipo_entidad, self.conexion)
-
-        tree = TreeviewEntidad(
-            master=self.panel_contenido,
-            columnas=columnas,
-            on_seleccionar_callback=lambda valores: print("Seleccionado:", valores)
-        )
-        tree.grid(row=0, column=0, sticky="nsew")
-        registros = dao.listar_todos()
-        tree.cargar_datos(registros)
-        
-    def cargar_formulario(self, tipo_entidad, modo="agregar"):
         def gestor_callback(formulario):
             return get_gestor(
                 tipo_entidad=tipo_entidad,
@@ -121,5 +151,42 @@ class DashboardManager(tk.Frame):
             form.activar_modo_edicion()
         elif modo == "buscar":
             form.activar_modo_busqueda()
+
+        #🔄 Formulario dinámico según entidad y modo
+        #🧩 Modularidad: cada entidad define su lógica
+        #📊 Posibilidad de validación y auditoría
+        #🧼 Reemplazo limpio dentro del panel
+
+    def cargar_tablas(self, tipo_entidad):
+        columnas = get_dao.obtener_columnas(tipo_entidad)
+        dao = get_dao.crear(tipo_entidad, self.conexion)
+        datos = dao.obtener_todos()
+
+        self.panel_tablas = ttk.Frame(self.panel_contenido)
+        self.panel_tablas.grid(row=1, column=0, sticky="nsew")
+        self.panel_tablas.columnconfigure(0, weight=1)
+        self.panel_tablas.rowconfigure(0, weight=1)
+
+        self.treeview = TreeviewEntidad(
+            master=self.panel_tablas,
+            columnas=columnas,
+            on_seleccionar_callback=self.seleccionar_fila
+        )
+        self.treeview.grid(row=0, column=0, sticky="nsew")
+        self.treeview.cargar_datos(datos)
+
+        #🔄 Tabla dinámica editable con selección
+        #🧩 Modularidad: columnas por entidad
+        #📊 Posibilidad de métricas por selección
+        #🧼 Independencia visual y funcional
+
+    def seleccionar_fila(self, valores):
+        print("Fila seleccionada:", valores)
+        # Acá podés abrir edición, mostrar detalle, o actualizar métricas
+
+        #🔄 Selección de campo editable
+        #🧩 Modularidad: cada entidad define su respuesta
+        #📊 Posibilidad de mostrar detalle o auditoría
+        #🧼 Flujo limpio sin interferir con el dashboard
 
     

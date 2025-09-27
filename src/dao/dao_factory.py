@@ -1,6 +1,7 @@
 import os
 import importlib
 
+
 def get_dao(tipo_entidad):
     nombre_modulo = f"dao.{tipo_entidad}_dao"
     nombre_clase = f"{tipo_entidad.capitalize()}DAO"

@@ -28,10 +28,3 @@ class MenuNavegacion(tk.Frame):
             btn = ttk.Button(self, text=nombre.capitalize(), image=icono, compound="left",
                              command=lambda n=nombre: self.on_seleccionar_modulo(n))
             btn.pack(fill="x", pady=5, padx=10)
-
-
-{
-    "cliente": "icons/cliente.png",
-    "producto": "icons/producto.png",
-    "presupuesto": "icons/presupuesto.png"
-}

@@ -9,6 +9,7 @@
 import tkinter as tk
 from tkinter import ttk
 
+
 class MenuLateralExpandible(tk.Frame):
     def __init__(self, master, estructura_menu, acciones_callback):
         super().__init__(master, width=250, bg="#f0f0f0")
@@ -19,6 +20,7 @@ class MenuLateralExpandible(tk.Frame):
         self.submenus_visibles = {}
         self.crear_menu()
 
+    
     def crear_menu(self):
         for modulo, acciones in self.estructura_menu.items():
             btn_modulo = ttk.Button(self, text=modulo.capitalize(), command=lambda m=modulo: self.toggle_submenu(m))
@@ -46,4 +48,3 @@ class MenuLateralExpandible(tk.Frame):
     "producto": ["agregar", "editar", "eliminar", "buscar", "listar"],
     "presupuesto": ["crear", "editar", "ver detalle", "exportar", "listar"]
 }
-

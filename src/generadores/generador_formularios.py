@@ -9,6 +9,7 @@
 import tkinter as tk
 from tkinter import ttk
 
+
 def generar_formulario(tabla, conexion, gestor_callback):
     columnas = obtener_columnas_por_pragma(tabla, conexion)
 
@@ -54,3 +55,5 @@ def generar_formulario(tabla, conexion, gestor_callback):
 def obtener_columnas_por_pragma(tabla, conexion):
     cursor = conexion.execute(f"PRAGMA table_info({tabla})")
     return [fila["name"] for fila in cursor.fetchall()]
+
+    

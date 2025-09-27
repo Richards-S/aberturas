@@ -10,7 +10,7 @@ class PanelProgreso(Frame):
         self.abrir_modulo_callback = abrir_modulo_callback
         self._crear_interfaz()
 
-    def _crear_interfaz(self):
+    def crear_interfaz(self):
         Label(self, text="📊 Panel de Progreso del Sistema", font=("Arial", 14, "bold"), bg="#f4f4f4").grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 10))
 
         style = Style()
@@ -58,14 +58,6 @@ class PanelProgreso(Frame):
             if tarea["Estado"] == "✅":
                 self.completadas += 1
 
-        self.tabla.tag_configure("completado", background="#d4f8d4")
-        self.tabla.tag_configure("pendiente", background="#fff3cd")
-        self._actualizar_barra()
-
-    def _actualizar_barra(self):
-        progreso = int((self.completadas / self.total) * 100) if self.total else 0
-        self.barra["value"] = progreso
-        self.progreso_label.config(text=f"Progreso: {progreso}%")
 
     def _abrir_tarea(self, event):
         seleccion = self.tabla.selection()

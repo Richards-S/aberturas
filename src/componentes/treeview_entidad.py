@@ -10,6 +10,7 @@
 import tkinter as tk
 from tkinter import ttk
 
+
 class TreeviewEntidad(ttk.Treeview):
     def __init__(self, master, columnas, on_seleccionar_callback):
         super().__init__(master, columns=columnas, show="headings", selectmode="browse")
@@ -31,5 +32,14 @@ class TreeviewEntidad(ttk.Treeview):
     def on_seleccionar(self, event):
         item = self.selection()
         if item:
-            valores = self.item(item)["values"]
+            valores = self.item(event)["values"]
             self.on_seleccionar_callback(valores)
+
+    #🔄 Estilo visual aplicado sobre root
+    #🧩 Modularidad: se puede cambiar el tema sin tocar lógica
+    #📊 Mejora la experiencia visual
+    #🧼 Profesionalismo y coherencia estética
+
+
+
+
