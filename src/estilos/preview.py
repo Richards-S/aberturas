@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import ttk, colorchooser, messagebox
-from estilos.aplicar_todos import aplicar_todos_los_estilos
+from vista_base import aplicar_estilos
 from config.tema_config import (
     config_actual,
     aplicar_tema_personalizado,
@@ -57,7 +57,7 @@ def mostrar_preview():
     def cambiar_tema(event=None):
         nuevo_tema = combo.get()
         aplicar_tema_personalizado(nuevo_tema)
-        guardar_tema_en_ini()
+        guardar_tema_en_ini(config_actual)
         aplicar_config_personalizada(root)
 
     combo.bind("<<ComboboxSelected>>", cambiar_tema)

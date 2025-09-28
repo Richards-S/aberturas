@@ -1,4 +1,4 @@
-import tkinter as tk
+
 from config.logging_config import configurar_logging
 from config.settings import MODO_SIMULADO
 from scripts.inicializador import inicializar_db
@@ -26,12 +26,19 @@ def main():
     crear_selector_tema(root)
     root.title("Sistema de Gestión de Aberturas")
     root.geometry("1000x700")
+    root.update_idletasks()
+    root.geometry("+100+100")  # Posiciona la ventana en la pantalla principal
+    root.lift()
+    root.attributes("-topmost", True)
+    root.after(1000, lambda: root.attributes("-topmost", False))  # Lo desactiva después
     root.grid_rowconfigure(0, weight=1)
     root.grid_columnconfigure(0, weight=1)
     
     login = LoginView(master=root, conexion=dao, on_login_success=on_login_success)
     login.grid(row=0, column=0, sticky="nsew")
-    root.mainloop()
 
+    print("inicio completo")
+    root.mainloop()
+    
 if __name__ == "__main__":
     main()

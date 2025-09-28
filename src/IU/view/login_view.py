@@ -1,47 +1,73 @@
 import tkinter as tk
-from utils.sesion import guardar_sesion, cargar_sesion
-from utils.usuarios import credenciales_validas
-from estilos.chek_estilo import crear_check
-from estilos.componente_estilos import aplicar_estilos_generales
-from componentes.iu import *
+from tkinter import ttk
+from vista_base import aplicar_estilos
+from config.tema_config import (
+    config_actual,
+    aplicar_config_personalizada,
+    cargar_tema_desde_ini,
+    guardar_tema_en_ini
+)
 
 class LoginView(ttk.Frame):
-    def __init__(self, master, conexion, on_login_success=None):
+    def __init__(self, master, conexion, on_login_success):
         super().__init__(master)
-        self.conexion = conexion  # DAO
+        self.conexion = conexion
         self.on_login_success = on_login_success
+        self.configure(borderwidth=2, relief="solid")
+        self.configure(style="Fondo.TFrame")  # Aplica fondo del tema
+        self.crear_widgets()
+        print("creando widget")
 
-        self.var_usuario = tk.StringVar()
-        self.var_contraseña = tk.StringVar()
-        self.var_recordar = tk.BooleanVar()
+    def cambiar_tema(self, event=None):
+        nuevo_tema = self.selector_tema.get()
+        aplicar_config_personalizada(nuevo_tema)
+        guardar_tema_en_ini(nuevo_tema)
+        aplicar_estilos()
+        self.master.configure(config_actual["fondo"])
 
-        self._construir_ui()
+    def crear_widgets(self):
+        print("Creando widgets del login")
 
-    def _construir_ui(self):
-        aplicar_estilos_generales()
-        
-        form_frame = ttk.Frame(self)
-        form_frame.grid(row=0, column=0, padx=20, pady=20)
-        form_frame.columnconfigure(0, weight=1)
+        # Etiqueta de usuario
+        self.label_usuario = ttk.Label(self, text="Usuario:", style="Texto.TLabel")
+        self.label_usuario.grid(row=0, column=0, padx=10, pady=10, sticky="w")
 
-        crear_label(form_frame, "Usuario", fila=0, columna=0, padx=40, pady=(0, 4))
-        crear_entry(form_frame, self.var_usuario, fila=1, columna=0, padx=40)
+        # Entrada de usuario
+        self.entry_usuario = ttk.Entry(self, style="Entrada.TEntry")
+        self.entry_usuario.grid(row=0, column=1, padx=10, pady=10)
 
-        crear_label(form_frame, "Contraseña", fila=2, columna=0, padx=40, pady=(12, 4))
-        crear_entry(form_frame, self.var_contraseña, fila=3, columna=0, padx=40)
-        crear_check(form_frame, "Recordar sesión", self.var_recordar, fila=4, columna=0, padx=40, pady=(12, 0))
-        crear_boton(form_frame, "Ingresar", self.validar_credenciales, fila=5, columna=0, padx=40, pady=(16, 0))
+        # Etiqueta de contraseña
+        self.label_contrasena = ttk.Label(self, text="Contraseña:", style="Texto.TLabel")
+        self.label_contrasena.grid(row=1, column=0, padx=10, pady=10, sticky="w")
 
-    def validar_credenciales(self):
-        usuario = self.var_usuario.get()
-        contraseña = self.var_contraseña.get()
+        # Entrada de contraseña
+        self.entry_contrasena = ttk.Entry(self, show="*", style="Entrada.TEntry")
+        self.entry_contrasena.grid(row=1, column=1, padx=10, pady=10)
 
-        if self.conexion.validar_usuario(usuario, contraseña):
-            if self.var_recordar.get():
-                print("Sesión recordada para:", usuario)  # Aquí podrías guardar en archivo
-            if self.on_login_success:
-                self.on_login_success(usuario)
-        else:
-            print("Credenciales inválidas")
+        # Botón de login simulado
+        self.boton_login = ttk.Button(
+            self,
+            text="Simular login",
+            style="Boton.TButton",
+            command=lambda: self.on_login_success("admin")
+        )
+        self.boton_login.grid(row=2, column=0, columnspan=2, pady=20)
+
+        # Selector de tema
+        self.selector_tema = ttk.Combobox(
+            self,
+            values=["oscuro", "claro", "profesional"],
+            style="Entrada.TCombobox"
+        )
+        self.selector_tema.set(config_actual.get("nombre", "oscuro"))
+        self.selector_tema.grid(row=3, column=0, columnspan=2, padx=10, pady=10)
+        self.selector_tema.bind("<<ComboboxSelected>>", self.cambiar_tema)
+
+        # Expande el frame
+        self.grid_rowconfigure(4, weight=1)
+        self.grid_columnconfigure(1, weight=1)
+
+
+
 
 

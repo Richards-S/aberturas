@@ -3,6 +3,7 @@ import os
 
 INI_PATH = os.path.abspath("tema_personalizado.ini")
 
+# 🎨 Diccionario de colores activos
 config_actual = {
     "fondo": "#232946",
     "texto": "#fffffe",
@@ -10,6 +11,7 @@ config_actual = {
     "boton": "#121629"
 }
 
+# 🧩 Aplicar tema por nombre
 def aplicar_tema_personalizado(nombre):
     temas = {
         "oscuro": {
@@ -33,17 +35,19 @@ def aplicar_tema_personalizado(nombre):
     }
     if nombre in temas:
         config_actual.update(temas[nombre])
-        config_actual["nombre"] = nombre  # Guardamos el nombre también
+        config_actual["nombre"] = nombre
 
-
+# 💾 Guardar tema en archivo .ini
 def guardar_tema_en_ini(nuevo_tema):
     config = configparser.ConfigParser()
-    config["Tema"] = config_actual
-    config["Colores"] = config_actual  # si es un dict con strings
+    config["Tema"] = {
+        "actual": nuevo_tema
+    }
+    config["Colores"] = config_actual
     with open(INI_PATH, "w") as archivo:
         config.write(archivo)
 
-
+# 📥 Cargar tema desde archivo .ini
 def cargar_tema_desde_ini():
     config = configparser.ConfigParser()
     tema_por_defecto = "oscuro"
@@ -74,11 +78,10 @@ def cargar_tema_desde_ini():
         guardar_tema_en_ini(tema_por_defecto)
         return tema_por_defecto
 
-
-
+# 🎨 Aplicar fondo al root (compatible con Tk y CTk)
 def aplicar_config_personalizada(root):
-    root.configure(bg=config_actual["fondo"])
-    # Podés agregar más lógica si querés aplicar a frames, botones, etc.
-
-
+    try:
+        root.configure(fg_color=config_actual["fondo"])  # CustomTkinter
+    except Exception:
+        root.configure(bg=config_actual["fondo"])        # Tkinter clásico
 
