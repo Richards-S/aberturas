@@ -1,1 +1,2 @@
  python scripts/verificador_conexion.py
+ python src/main.py
