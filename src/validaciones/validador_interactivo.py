@@ -92,6 +92,7 @@ class ValidadorInteractivo:
         self.reglas = reglas or {}
         self.errores = errores or {}
         self.tooltips = {}
+        self.errores_detectados = {}
 
     # 🎨 Visual
     def marcar_error(self, widget):
@@ -130,8 +131,7 @@ class ValidadorInteractivo:
                 self.tipwindow = tw = tk.Toplevel(self.widget)
                 tw.wm_overrideredirect(True)
                 tw.wm_geometry(f"+{x}+{y}")
-                label = tk.Label(tw, text=self.texto, background="#f5f6fa", relief="solid", borderwidth=1,
-                                 font=("Segoe UI", 10), fg="#2d3436")
+                label = tk.Label(tw, text=self.texto, background="#f5f6fa", relief="solid", borderwidth=1,font=("Segoe UI", 10), fg="#2d3436")
                 label.pack()
 
             def ocultar(self, event=None):
@@ -153,7 +153,7 @@ class ValidadorInteractivo:
         widget.config(validate="key", validatecommand=(self.formulario.register(validador), "%P"))
 
     # ⚙️ Validación completa
-    def validar_formulario(self, campos):
+    def validar_formulario(self, campos):      
         errores = {}
         for campo, valor in campos.items():
             regla = self.reglas.get(campo)
@@ -168,6 +168,9 @@ class ValidadorInteractivo:
             else:
                 self.limpiar_error(widget)
                 self.limpiar_mensaje(campo)
+                
+        self.errores_detectados = errores
+
         return errores
 
     # 🔍 Reglas disponibles
@@ -199,3 +202,17 @@ class ValidadorInteractivo:
             return True
         except ValueError:
             return False
+        
+    def activar_limpieza_en_tiempo_real(self, campo):
+        entry = getattr(self.formulario, f"entry_{campo}", None)
+        if entry:
+            entry.bind("<Key>", lambda e: self.limpiar_mensaje(campo))
+
+    def mostrar_errores(self):
+        for campo, mensaje in self.errores_detectados.items():
+            self.mostrar_error(campo, mensaje)
+
+
+
+
+        

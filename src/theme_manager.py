@@ -6,11 +6,9 @@ from vista_base import aplicar_estilos_a_formulario
 from config.tema_config import (
     config_actual,
     aplicar_tema_personalizado,
-    guardar_tema_en_ini,
     cargar_tema_desde_ini,
     aplicar_config_personalizada
 )
-from vista_base import aplicar_estilos_a_formulario
 class ThemeManager:
     _vistas_registradas = []
 

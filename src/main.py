@@ -1,19 +1,17 @@
 import logging
 from config.logging_config import configurar_logging
-from config.settings import MODO_SIMULADO
+#from config.settings import MODO_SIMULADO
 from scripts.inicializador import inicializar_db
 from dashboard.dashboard_manager import DashboardManager
-from IU.view.login_view import LoginView
-from IU.view.theme_manager import ThemeManager
+from theme_manager import ThemeManager
 import customtkinter as ctk
+
 
 # ✅ Importar lógica de tema y selector con reinicio
 from config.tema_config import (
     cargar_tema_desde_ini,
-    aplicar_config_personalizada,
     crear_selector_tema
 )
-from vista_base import aplicar_estilos_a_formulario
 
 def on_login_success(usuario, contenedor):
     try:
@@ -64,19 +62,13 @@ def main():
         contenedor_vistas.grid_rowconfigure(0, weight=1)
         contenedor_vistas.grid_columnconfigure(0, weight=1)
 
+        from IU.access_manager import AccessManager
         # 🧑 Login
-        login = LoginView(
+        AccessManager(
             master=contenedor_vistas,
             conexion="mi_base.db",
             on_login_success=lambda usuario: on_login_success(usuario, contenedor_vistas)
         )
-
-        # ✅ Aplicar tema actual al login desde el inicio
-        aplicar_config_personalizada(login)
-        aplicar_estilos_a_formulario(login)
-
-        # ✅ Registrar login para futuras actualizaciones
-        ThemeManager.registrar_vista(login)
 
         print("🟢 Aplicación lanzada correctamente")
         root.mainloop()

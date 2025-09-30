@@ -140,11 +140,3 @@ def aplicar_estilos_a_formulario(root):
         if hasattr(widget, "winfo_children"):
             aplicar_estilos_a_formulario(widget)
 
-
-
-
-# 🧩 Aplicación directa si querés usarlo desde otro módulo
-def aplicar_estilos():
-    estilo_label()
-    estilo_entry()
-    estilo_boton()

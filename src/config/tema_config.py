@@ -2,7 +2,6 @@ import configparser
 import os
 import sys
 import customtkinter as ctk
-from tkinter import messagebox
 
 INI_PATH = os.path.join(os.path.dirname(__file__), "tema_personalizado.ini")
 
@@ -12,6 +11,7 @@ config_actual = {
     "texto": "#fffffe",
     "entrada": "#121629",
     "boton": "#121629",
+    "hover": "#2D394C",
     "nombre": "oscuro"
 }
 
