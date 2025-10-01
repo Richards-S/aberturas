@@ -1,11 +1,10 @@
 import logging
 from config.logging_config import configurar_logging
-#from config.settings import MODO_SIMULADO
-from scripts.inicializador import inicializar_db
 from dashboard.dashboard_manager import DashboardManager
 from theme_manager import ThemeManager
+from database.db_init import crear_tablas
+from generadores.generador_estructura import ejecutar_generador
 import customtkinter as ctk
-
 
 # ✅ Importar lógica de tema y selector con reinicio
 from config.tema_config import (
@@ -28,15 +27,24 @@ def on_login_success(usuario, contenedor):
     except Exception as e:
         print("💥 Error en on_login_success:", e)
 
+
 def main():
     try:
         configurar_logging()
-        inicializar_db()
 
-        # ✅ Cargar tema desde .ini y aplicar colores activos
+        # 🧱 Paso 1: Crear tablas si no existen
+        crear_tablas()
+        print("🧱 Ejecutando crear_tablas()...")
+
+        # 🧠 Paso 2: Generar estructura a partir de las tablas
+        ejecutar_generador()
+        print("🧠 Ejecutando generador...")
+
+        # 🎨 Paso 3: Cargar tema visual
         cargar_tema_desde_ini()
         ThemeManager.cargar_tema_inicial()
 
+        # 🖥️ Paso 4: Inicializar interfaz
         root = ctk.CTk()
         ThemeManager.aplicar_a_root(root)
         root.title("Sistema de Gestión de Aberturas")
@@ -52,8 +60,6 @@ def main():
         barra_superior = ctk.CTkFrame(root, height=50)
         barra_superior.grid(row=0, column=0, sticky="ew")
         barra_superior.grid_columnconfigure(0, weight=1)
-
-        # ✅ Selector de tema con reinicio si cambia
         crear_selector_tema(barra_superior)
 
         # 🟩 Contenedor de vistas
@@ -62,11 +68,11 @@ def main():
         contenedor_vistas.grid_rowconfigure(0, weight=1)
         contenedor_vistas.grid_columnconfigure(0, weight=1)
 
+        # 🔐 Vista de acceso
         from IU.access_manager import AccessManager
-        # 🧑 Login
         AccessManager(
             master=contenedor_vistas,
-            conexion="mi_base.db",
+            conexion="DB_PATH",  # ⚠️ Error 2
             on_login_success=lambda usuario: on_login_success(usuario, contenedor_vistas)
         )
 
@@ -75,6 +81,6 @@ def main():
 
     except Exception as e:
         print("💥 Error en main():", e)
-
 if __name__ == "__main__":
     main()
+

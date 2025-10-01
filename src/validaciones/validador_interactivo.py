@@ -87,8 +87,7 @@ class Validador:
         return True
 
 class ValidadorInteractivo:
-    def __init__(self, formulario, reglas=None, errores=None):
-        self.formulario = formulario  # Frame o clase que contiene los widgets
+    def __init__(self, reglas=None, errores=None):
         self.reglas = reglas or {}
         self.errores = errores or {}
         self.tooltips = {}
@@ -101,16 +100,17 @@ class ValidadorInteractivo:
     def limpiar_error(self, widget):
         widget.config(bg="#232946")
 
+
+
     # 🧾 Mensaje personalizado
-    def mostrar_error(self, campo, mensaje):
-        label = getattr(self.formulario, f"label_error_{campo}", None)
+    def mostrar_error(self, label, mensaje):
         if label:
             label.config(text=mensaje)
 
-    def limpiar_mensaje(self, campo):
-        label = getattr(self.formulario, f"label_error_{campo}", None)
+    def limpiar_mensaje(self, label):
         if label:
             label.config(text="")
+
 
     # 💬 Tooltip
     def agregar_tooltip(self, widget, texto):
@@ -150,28 +150,33 @@ class ValidadorInteractivo:
         def validador(valor):
             regla = self.obtener_regla(tipo)
             return regla(valor) or valor == ""
-        widget.config(validate="key", validatecommand=(self.formulario.register(validador), "%P"))
+
+        # 🔧 Usamos el widget directamente para registrar la función
+        widget.register = widget.register if hasattr(widget, "register") else widget.master.register
+        widget.config(validate="key", validatecommand=(widget.register(validador), "%P"))
 
     # ⚙️ Validación completa
-    def validar_formulario(self, campos):      
+    def validar_formulario(self, campos, widgets=None, labels=None):
         errores = {}
         for campo, valor in campos.items():
             regla = self.reglas.get(campo)
             mensaje = self.errores.get(campo, f"Campo '{campo}' inválido")
-            widget = getattr(self.formulario, f"entry_{campo}", None)
+            widget = widgets.get(campo) if widgets else None
+            label = labels.get(campo) if labels else None
 
             if regla and not regla(valor):
                 errores[campo] = mensaje
-                self.marcar_error(widget)
-                self.mostrar_error(campo, mensaje)
+                if widget: self.marcar_error(widget)
+                if label: self.mostrar_error(label, mensaje)
                 self.registrar_error(campo, valor)
             else:
-                self.limpiar_error(widget)
-                self.limpiar_mensaje(campo)
-                
-        self.errores_detectados = errores
+                if widget: self.limpiar_error(widget)
+                if label: self.limpiar_mensaje(label)
 
+        self.errores_detectados = errores
         return errores
+
+
 
     # 🔍 Reglas disponibles
     def obtener_regla(self, tipo):
@@ -203,14 +208,18 @@ class ValidadorInteractivo:
         except ValueError:
             return False
         
-    def activar_limpieza_en_tiempo_real(self, campo):
-        entry = getattr(self.formulario, f"entry_{campo}", None)
-        if entry:
-            entry.bind("<Key>", lambda e: self.limpiar_mensaje(campo))
+    def activar_limpieza_en_tiempo_real(self, widget, label):
+        if widget and label:
+            widget.bind("<Key>", lambda e: self.limpiar_mensaje(label))
 
-    def mostrar_errores(self):
+
+    def mostrar_errores(self, labels):
         for campo, mensaje in self.errores_detectados.items():
-            self.mostrar_error(campo, mensaje)
+            label = labels.get(campo)
+            if label:
+                self.mostrar_error(label, mensaje)
+
+
 
 
 

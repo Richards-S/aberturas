@@ -12,3 +12,4 @@ class Usuarios:
         self.FechaCreacion = FechaCreacion
         self.UltimoAcceso = UltimoAcceso
 
+

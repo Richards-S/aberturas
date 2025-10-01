@@ -1,14 +1,15 @@
-# util_db.py
 import sqlite3
 import os
 import csv
 from datetime import datetime
 import shutil
-
-DB_PATH = "proyecto_aberturas.db"
+from config.settings import DB_PATH  # ✅ Usar ruta centralizada
+import bcrypt
+from database.db_utils import get_connection
 
 def get_connection():
     """Devuelve una conexión SQLite con formato de fila tipo diccionario."""
+    print(f"🔗 Conectando a base: {DB_PATH}")
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
@@ -23,6 +24,33 @@ def tabla_existe(nombre_tabla):
     existe = cursor.fetchone() is not None
     conn.close()
     return existe
+
+def insertar_usuario_si_no_existe(email, clave_plana, rol):
+    """Inserta el usuario admin si no existe por email, con hash y salt seguros."""
+    conn = get_connection()
+    cursor = conn.execute("SELECT 1 FROM Usuarios WHERE Email = ?", (email,))
+    if cursor.fetchone() is None:
+        # Generar salt y hash
+        salt = bcrypt.gensalt()
+        hash = bcrypt.hashpw(clave_plana.encode("utf-8"), salt).decode("utf-8")
+        salt_str = salt.decode("utf-8")
+
+        # Insertar usuario completo
+        conn.execute("""
+            INSERT INTO Usuarios (
+                Nombre, Apellido, Email, Telefono, Rol, Estado,
+                PasswordHash, Salt, FechaCreacion, UltimoAcceso
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+        """, (
+            "Admin", "Admin", email, "", rol, "activo", hash, salt_str
+        ))
+        conn.commit()
+        print("✅ Usuario admin creado con seguridad real.")
+    else:
+        print("ℹ️ Usuario admin ya existe.")
+    conn.close()
+
+
 
 def exportar_tabla_a_csv(nombre_tabla, ruta_destino=None):
     """Exporta una tabla completa a un archivo CSV."""
@@ -64,6 +92,7 @@ def restaurar_desde_backup(ruta_backup):
 
     shutil.copy(ruta_backup, DB_PATH)
     print(f"✅ Base de datos restaurada desde: {ruta_backup}")
+
 def obtener_tareas_sistema():
     conn = get_connection()
     cursor = conn.execute("SELECT Modulo, Descripcion, Estado FROM TareasSistema ORDER BY Modulo")
@@ -78,12 +107,22 @@ def actualizar_estado_tarea(modulo, descripcion, nuevo_estado):
         SET Estado = ?, FechaUltimaActualizacion = CURRENT_TIMESTAMP
         WHERE Modulo = ? AND Descripcion = ?
     """, (nuevo_estado, modulo, descripcion))
-    
-def insertar_si_no_existe(conn, tabla, campos, valores):
-    cursor = conn.execute(f"SELECT COUNT(*) FROM {tabla}")
-    if cursor.fetchone()[0] == 0:
-        placeholders = ", ".join("?" for _ in valores)
-        conn.execute(f"INSERT INTO {tabla} ({campos}) VALUES ({placeholders})", valores)
-    
     conn.commit()
     conn.close()
+
+def insertar_configuracion_si_no_existe(tabla, campo_clave, valor_clave, campos, valores):
+    """Inserta configuración por defecto si no existe el valor clave."""
+    conn = get_connection()
+    cursor = conn.execute(f"SELECT 1 FROM {tabla} WHERE {campo_clave} = ?", (valor_clave,))
+    if cursor.fetchone() is None:
+        placeholders = ", ".join("?" for _ in valores)
+        conn.execute(
+            f"INSERT INTO {tabla} ({campos}) VALUES ({placeholders})",
+            valores
+        )
+        conn.commit()
+        print(f"✅ Configuración insertada en '{tabla}'.")
+    else:
+        print(f"ℹ️ Configuración ya existe en '{tabla}'.")
+    conn.close()
+

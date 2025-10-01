@@ -26,7 +26,7 @@ temas = {
     },
     "claro": {
         "fondo": "#9ea0a9",
-        "texto": "#2d3436",
+        "texto": "#171c1e",
         "entrada": "#ffffff",
         "boton": "#495B62",
         "hover": "#525966",

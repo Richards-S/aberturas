@@ -1,8 +1,13 @@
-import sqlite3
-from database.db_utils import insertar_si_no_existe  # Asegurate de tener esta función en db_utils.py
+import sqlite3 # Asegurate de tener esta función en db_utils.py
+import os
+from database.db_utils import insertar_configuracion_si_no_existe
+from config.settings import DB_PATH
 
 def crear_tablas():
-    conn = sqlite3.connect("proyecto_aberturas.db")
+    folder = os.path.dirname(DB_PATH)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    conn = sqlite3.connect(DB_PATH)
     with conn:
         # Tabla Usuarios
         conn.execute("""
@@ -168,20 +173,20 @@ def crear_tablas():
         """)
 
         # Insertar configuración por defecto si no existe
-        insertar_si_no_existe(
-            conn,
-            "ConfiguracionNegocio",
-            "NombreNegocio, Direccion, Telefono, Email",
-            ("Mi Negocio", "", "", "")
+        insertar_configuracion_si_no_existe(
+            tabla="ConfiguracionNegocio",
+            campo_clave="NombreNegocio",
+            valor_clave="Mi Negocio",
+            campos="NombreNegocio, Direccion, Telefono, Email",
+            valores=("Mi Negocio", "", "", "")
         )
-
-        insertar_si_no_existe(
-            conn,
-            "ConfiguracionSistema",
-            "RutaBackups, RutaExportaciones, TemaVisual, Idioma, ModoDesarrollador",
-            ("./backups", "./exportaciones", "claro", "es", 0)
+        insertar_configuracion_si_no_existe(
+            tabla="ConfiguracionSistema",
+            campo_clave="RutaBackups",
+            valor_clave="./backups",
+            campos="RutaBackups, RutaExportaciones, TemaVisual, Idioma, ModoDesarrollador",
+            valores=("./backups", "./exportaciones", "claro", "es", 0)
         )
-
     print("✅ Tablas creadas correctamente.")
 
 if __name__ == "__main__":

@@ -24,7 +24,7 @@ class Acceso:
             FechaCreacion=datetime.now().strftime("%d/%m/%Y %H:%M"),
             UltimoAcceso="",
         )
-        return self.usuarioDAO.crear(nuevo)
+        return self.usuarioDAO.insertar(nuevo)
 
     def recuperar_contrasena(self, email):
         usuario = self.usuarioDAO.buscar_por_email(email)
